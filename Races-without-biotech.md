@@ -58,3 +58,5 @@ Next, we will be attaching a `ThingComp` to this race to influence it's reaction
     </ThingDef>
 </Defs>
 ```
+
+`thoughts` is a list of races that the pawn should care about. `race` is the def of the race we should care about, and the various thought parameters define what thoughts are given for eating that race. **All** thoughts must be filled out, otherwise Null Reference Errors may occur. `caresAboutUndefinedRaces` determines if a pawn cares about races that are not on this list.
