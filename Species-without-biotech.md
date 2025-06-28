@@ -1,4 +1,4 @@
-Creating a race that does not rely on biotech's xenotypes is relatively simple within Vine. For the purposes of this guide, we will be re-creating the Avali from our mod, RimVali: Far From Avalon.
+Creating a species that does not rely on biotech's xenotypes is relatively simple within Vine. For the purposes of this guide, we will be re-creating the Avali from our mod, RimVali: Far From Avalon.
 
 Please not this guide will _not_ go over creating vanilla XML defs, such as BodyPartDefs, BodyTypeDefs, Stats, etc. To learn more about those, please refer to the Data/Core/Defs folder in your Rimworld install.
 
@@ -51,7 +51,7 @@ The only field within this comp is `linkHumanRecipes`, which is always true by d
 
 
 ### Custom Cannibalism Thoughts
-We will be attaching a `ThingComp` to this race to influence it's reaction to cannibalism.
+We will be attaching a `ThingComp` to this `ThingDef` to influence it's reaction to cannibalism.
 
 ```xml
 <Defs>
@@ -78,7 +78,7 @@ We will be attaching a `ThingComp` to this race to influence it's reaction to ca
 </Defs>
 ```
 
-`thoughts` is a list of races that the pawn should care about. `race` is the def of the race we should care about, and the various thought parameters define what thoughts are given for eating that race. **All** thoughts must be filled out, otherwise Null Reference Errors may occur. `caresAboutUndefinedRaces` determines if a pawn cares about races that are not on this list.
+`thoughts` is a list of races that the pawn should care about eating. `race` is the def of the race we should care about, and the various thought parameters define what thoughts are given for eating that race. **All** thoughts must be filled out, otherwise Null Reference Errors may occur. `caresAboutUndefinedRaces` determines if a pawn cares about races that are not on this list.
 
 ### Bodytype Limitations
 To continue, we will limit the avali to only use a specific set of bodytypes (in this case one, but more are allowed).
@@ -603,4 +603,78 @@ Now, we will use Rimworlds `ColorGenerator_Options` class to add more color sele
 	</options>
       </colorThree>
 </colorGenerator>
+```
+
+## Restrictions
+Vine allows you to limit content for your race, either by allowing or disallowing it. You can even do this across entire mods.
+
+```xml
+<Defs>
+    <ThingDef  ParentName="BasePawn">
+          	<defName>RVFFA_Avali</defName>
+		<label>Avali</label>
+		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
+                <comps>
+                   <!-- Other comps here-->
+			<li Class="RVCRestructured.RVRRestrictionComp">
+				<restrictions>
+					<modRestrictions>
+						<Nesi.RimValiFFARW>
+							<BodyTypeDef>RequiredAndWhitelist</BodyTypeDef>
+							<Equipment>WhiteListSelf</Equipment>
+							<Building>WhiteListSelf</Building>
+							<ResearchDef>WhiteListSelf</ResearchDef>
+							<Apparel>WhiteListSelf</Apparel>
+							<Beds>WhiteListSelf</Beds>
+						</Nesi.RimValiFFARW>
+					</modRestrictions>
+					
+					<defRestrictions>
+						<ThoughtDef>
+							<EnvironmentDark>BlackListSelf</EnvironmentDark>
+							<Naked>BlackListSelf</Naked>
+							<SleepDisturbed>BlackListSelf</SleepDisturbed>
+							<SharedBed>BlackListSelf</SharedBed>
+							<ObservedLayingCorpse>BlackListSelf</ObservedLayingCorpse>
+							<ButcheredHumanlikeCorpse>BlackListSelf</ButcheredHumanlikeCorpse>
+							<KnowButcheredHumanlikeCorpse>BlackListSelf</KnowButcheredHumanlikeCorpse>
+							<SleptInBedroom>BlackListSelf</SleptInBedroom>
+							<SleptInBarracks>BlackListSelf</SleptInBarracks>
+						</ThoughtDef>
+						<TraitDef>
+							<BodyPurist>BlackListSelf</BodyPurist>
+							<Transhumanist>BlackListSelf</Transhumanist>
+							<RVFFA_PackBroken>WhiteListSelf</RVFFA_PackBroken>
+						</TraitDef>
+						<XenotypeDef>
+							<RVFFA_BaseAvaliXenoType MayRequire="Ludeon.RimWorld.Biotech">WhiteListSelf</RVFFA_BaseAvaliXenoType>
+							<RVFFA_Solfeather MayRequire="Ludeon.RimWorld.Biotech">WhiteListSelf</RVFFA_Solfeather>
+						</XenotypeDef>
+					</defRestrictions>
+					
+					<alwaysAllowed>
+						<Apparel/>
+					</alwaysAllowed>
+				</restrictions>
+			</li>
+               </comps>
+    </ThingDef>
+</Defs>
+```
+
+The `restrictions` tag outlines all restrictions for this species. There are a few tags to note: `RequiredAndWhiteList`, `WhiteListSelf`, and `BlackListSelf`. `RequiredAndWhiteList` will, in some contexts, force a pawn to use this content. `WhiteListSelf` means only this `ThingDef` (and any other `ThingDef` that has whitelisted it) will be able to use this content. `BlackListSelf` does the opposite- any `ThingDef` with this content blacklisted will be unable to use it.
+
+There are two types of restrictions in Vine: `modRestrictions`, and `defRestrictions`. Lets start with `ModRestrictions`.
+In _RimVali: Far From Avalon_'s avali, we find that mod restrictions look like this:
+```xml
+<modRestrictions>
+	<Nesi.RimValiFFARW>
+		<BodyTypeDef>RequiredAndWhitelist</BodyTypeDef>
+		<Equipment>WhiteListSelf</Equipment>
+		<Building>WhiteListSelf</Building>
+		<ResearchDef>WhiteListSelf</ResearchDef>
+		<Apparel>WhiteListSelf</Apparel>
+		<Beds>WhiteListSelf</Beds>
+	</Nesi.RimValiFFARW>
+</modRestrictions>
 ```
