@@ -554,8 +554,11 @@ Now, we will use Rimworlds `ColorGenerator_Options` class to add more color sele
     <colorOne Class="ColorGenerator_Options">
 	<options>
 		<li>
+                        <!-- The chance rimworld has of picking this option for use as our color -->
 			<weight>10</weight>
+                        <!-- the min rgb values of the color-->
 			<min>(200, 200, 200)</min>
+                        <!-- the max rgb values of the color-->
 			<max>(255, 255, 255)</max>
 		</li>
 		<li>
