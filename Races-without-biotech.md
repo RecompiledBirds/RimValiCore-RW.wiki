@@ -6,6 +6,7 @@ We will start with a template pawn, that has no data other than stats, a label, 
 ```xml
 <Defs>
     <ThingDef  ParentName="BasePawn">
+                <!-- Replace these with your own values -->
           	<defName>RVFFA_Avali</defName>
 		<label>Avali</label>
 		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
