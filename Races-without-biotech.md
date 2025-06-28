@@ -23,3 +23,38 @@ We will start with a template pawn, that has no data other than stats, a label, 
 ```
 
 We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the best results for compatibility with other mods. In RimValiFFA and Vine, we write defNames as `[Mod]_[Thing]', eg- `RVFFA_Avali`, `Vine_ThoughtDidntCare`, etc. There is no need to follow this yourself, but for the purposes of this guide that is what we will be doing.
+
+Next, we will be attaching a `ThingComp` to this race to influence it's reaction to cannibalism.
+
+```xml
+<Defs>
+    <ThingDef  ParentName="BasePawn">
+          	<defName>RVFFA_Avali</defName>
+		<label>Avali</label>
+		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
+		<statBases>
+			<MarketValue>1750</MarketValue>
+			<MoveSpeed>4.6</MoveSpeed>
+			<ComfyTemperatureMin>-30</ComfyTemperatureMin>
+			<ComfyTemperatureMax>10</ComfyTemperatureMax>
+			<LeatherAmount>75</LeatherAmount>
+			<RoyalFavorValue>3</RoyalFavorValue>
+			<Wildness>0.86</Wildness>
+		</statBases>
+                <comps>
+                   <li Class="RVCRestructured.RVRCannibalismComp">
+	                <thoughts>
+		             <li>
+			         <race>RVFFA_Avali</race>
+			         <rawEatenThought>RVFFA_AteAvaliLikeMeatDirect</rawEatenThought>
+			         <rawCannibalThought>RVFFA_AteAvaliLikeMeatDirectCannibal</rawCannibalThought>
+			         <cookedEatenThought>RVFFA_AteAvalilikeMeatAsIngredient</cookedEatenThought>
+			         <cookedCannibalThought>RVFFA_AteAvalilikeMeatAsIngredientCannibal</cookedCannibalThought>
+		             </li>
+	                 </thoughts>
+	                 <caresAboutUndefinedRaces>false</caresAboutUndefinedRaces>
+                   </li>
+               </comps>
+    </ThingDef>
+</Defs>
+```
