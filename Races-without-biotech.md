@@ -28,6 +28,26 @@ We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the be
 ## Optional Pawn features
 This section is about custom features Vine allows on Pawns. To keep things focused, most parameters not relevant to each section (eg. other comps, stats, race properties) are not shown.
 
+### The RVCP Comp
+This comp handles various tasks under the hood, and is needed for automatically adding human surgeries and aiding in handling `renderableDefs`.
+
+```xml
+<Defs>
+    <ThingDef  ParentName="BasePawn">
+          	<defName>RVFFA_Avali</defName>
+		<label>Avali</label>
+		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
+                <comps>
+                   <li Class="RVCRestructured.RVRCP">
+                        <linkHumanRecipes>true</linkHumanRecipes>
+                   </li>
+               </comps>
+    </ThingDef>
+</Defs>
+```
+The only field within this comp is `linkHumanRecipes`, which is always true by default if **not** written in XML. Setting this to false will disable automatically collecting human surgeries.
+
+
 ### Custom Cannibalism Thoughts
 We will be attaching a `ThingComp` to this race to influence it's reaction to cannibalism.
 
