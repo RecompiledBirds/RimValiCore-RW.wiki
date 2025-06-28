@@ -22,7 +22,7 @@ We will start with a template pawn, that has no data other than stats, a label, 
 </Defs>
 ```
 
-We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the best results for compatibility with other mods. In RimValiFFA and Vine, we write defNames as `[Mod]_[Thing]', eg- `RVFFA_Avali`, `Vine_ThoughtDidntCare`, etc. There is no need to follow this yourself, but for the purposes of this guide that is what we will be doing.
+We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the best results for compatibility with other mods. In RimValiFFA and Vine, we write defNames as `[Mod]_[Thing]`, eg- `RVFFA_Avali`, `Vine_ThoughtDidntCare`, etc. There is no need to follow this yourself, but for the purposes of this guide that is what we will be doing.
 
 
 ## Optional Pawn features
