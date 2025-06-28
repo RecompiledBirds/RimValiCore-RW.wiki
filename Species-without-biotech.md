@@ -678,3 +678,52 @@ In _RimVali: Far From Avalon_'s avali, we find that mod restrictions look like t
 	</Nesi.RimValiFFARW>
 </modRestrictions>
 ```
+
+So, what's going on here?
+`Nesi.RimValiFFARW` is the ModID of _RimVali: Far From Avalon_. So we are telling Vine to select content in this mod. Next, our first line is `<BodyTypeDef>RequiredAndWhitelist</BodyTypeDef>`. This means that all BodyTypeDefs in this will be required for the avali, and also whitelisted for the avali.
+
+Next, we see `<Equipment>WhiteListSelf</Equipment>`. This means that all Equipment (eg. guns, tools, and the like) will be restricted to only avali. The same applies to `ResearchDef` and `Beds`: Only avali will be able to use content in this mod.
+
+After `modRestrictions`, we have `defRestrictions`. These are more targeted, restricting specific defs instead of an entire mod.
+```xml
+<defRestrictions>
+	<ThoughtDef>
+		<EnvironmentDark>BlackListSelf</EnvironmentDark>
+	        <Naked>BlackListSelf</Naked>
+		<SleepDisturbed>BlackListSelf</SleepDisturbed>
+		<SharedBed>BlackListSelf</SharedBed>
+		<ObservedLayingCorpse>BlackListSelf</ObservedLayingCorpse>
+		<ButcheredHumanlikeCorpse>BlackListSelf</ButcheredHumanlikeCorpse>
+		<KnowButcheredHumanlikeCorpse>BlackListSelf</KnowButcheredHumanlikeCorpse>
+		<SleptInBedroom>BlackListSelf</SleptInBedroom>
+		<SleptInBarracks>BlackListSelf</SleptInBarracks>
+	</ThoughtDef>
+	<TraitDef>
+		<BodyPurist>BlackListSelf</BodyPurist>
+		<Transhumanist>BlackListSelf</Transhumanist>
+		<RVFFA_PackBroken>WhiteListSelf</RVFFA_PackBroken>
+	</TraitDef>
+	<XenotypeDef>
+	        <RVFFA_BaseAvaliXenoType MayRequire="Ludeon.RimWorld.Biotech">WhiteListSelf</RVFFA_BaseAvaliXenoType>
+		<RVFFA_Solfeather MayRequire="Ludeon.RimWorld.Biotech">WhiteListSelf</RVFFA_Solfeather>
+	</XenotypeDef>
+</defRestrictions>
+```
+These work in a similar way to mod restrictions, where a `restrictionType` node is written, and then the defs related to that restriction are put inside. Eg:
+```xml
+<ThoughtDef>
+	<EnvironmentDark>BlackListSelf</EnvironmentDark>
+``` 
+The first line indicates we are restricting thoughtDefs, and the second indicates that we want avali to be `BlackListed` from getting the `EnvironmentDark` Thought.
+
+The following `restrictionType`'s exist in Vine as of writing, and can be used in both `modRestrictions` and `defRestrictions`:
+- `ResearchDef`: control what species can and cannot do the given researcheDefs.
+- `BodyTypeDef`: control what species can and cannot get the given bodytypeDefs.
+- `XenotypeDef`: control what species can and cannot get the given xenotypeDefs.
+- `ThoughtDef`: control what species can and cannot get the given thoughtDefs,
+- `Equipment`: control what species can and cannot use the given equipment.
+- `TraitDef`: control what species can and cannot get the given traitDefs.
+- `Building`: control what species can and cannot build the given buildings.
+- `FoodDef`: control what species can and cannot eat the given foods.
+- `Apparel`: control what species can and cannot wear the given apparel.
+- `Beds`: control what species can and cannot sleep in the given beds.
