@@ -491,12 +491,15 @@ Now, let's break this giant chunk down a bit more, and work up from a simple col
     <name>feathers</name>
     <colorGenerator>
         <!-- Return pure white for red, green, and blue channels -->
+        <!-- Red on a mask texture -->
         <colorOne Class="ColorGenerator_Single">
                 <color>(255,255,255)</color>
         </colorOne>
+        <!-- Green on a mask texture -->
         <colorTwo Class="ColorGenerator_Single">
                 <color>(255,255,255)</color>
         </colorTwo>
+        <!-- Blue on a mask texture -->
         <colorThree Class="ColorGenerator_Single">
                 <color>(255,255,255)</color>
         </colorThree>
@@ -504,3 +507,96 @@ Now, let's break this giant chunk down a bit more, and work up from a simple col
 </li>
 ```
 Note: `ColorGenerator_Single` is a vanilla rimworld class. Other options include `ColorGenerator_StandardApparel`, `ColorGenerator_White`, and `ColorGenerator_Options` (which we will use later).
+
+And if you want to add different color generators for female pawns, you can use the `colorGeneratorFemale` tag:
+```xml
+```xml
+<!-- This element is inside the colorGenerators list -->
+<li>
+    <!-- the name to use for the channel -->
+    <name>feathers</name>
+    <colorGenerator>
+        <!-- Return pure white for red, green, and blue channels -->
+        <!-- Red on a mask texture -->
+        <colorOne Class="ColorGenerator_Single">
+                <color>(255,255,255)</color>
+        </colorOne>
+        <!-- Green on a mask texture -->
+        <colorTwo Class="ColorGenerator_Single">
+                <color>(255,255,255)</color>
+        </colorTwo>
+        <!-- Blue on a mask texture -->
+        <colorThree Class="ColorGenerator_Single">
+                <color>(255,255,255)</color>
+        </colorThree>
+    </colorGenerator>
+    <colorGeneratorFemale>
+        <!-- Return pure black for red, green, and blue channels -->
+        <!-- Red on a mask texture -->
+        <colorOne Class="ColorGenerator_Single">
+                <color>(0,0,0)</color>
+        </colorOne>
+        <!-- Green on a mask texture -->
+        <colorTwo Class="ColorGenerator_Single">
+                <color>(0,0,0)</color>
+        </colorTwo>
+        <!-- Blue on a mask texture -->
+        <colorThree Class="ColorGenerator_Single">
+                <color>(0,0,0)</color>
+        </colorThree>
+    </colorGenerator>
+</li>
+```
+
+Now, we will use Rimworlds `ColorGenerator_Options` class to add more color selection options to our pawns.
+```xml
+<colorGenerator>
+    <colorOne Class="ColorGenerator_Options">
+	<options>
+		<li>
+			<weight>10</weight>
+			<min>(200, 200, 200)</min>
+			<max>(255, 255, 255)</max>
+		</li>
+		<li>
+			<weight>2</weight>
+			<min>(220, 220, 220)</min>
+			<max>(240, 240, 240)</max>
+		</li>
+		<li>
+			<weight>5</weight>
+			<min>RGBA(40, 40, 40, 255)</min>
+	         	<max>RGBA(60, 60, 60, 255)</max>
+		</li>
+	</options>
+    </colorOne>
+    <colorTwo Class="ColorGenerator_Options">
+	<options>
+		<li>
+			<weight>10</weight>
+			<min>(50, 50, 50)</min>
+			<max>(200, 200, 200)</max>
+		</li>
+		<li>
+			<weight>2</weight>
+			<min>RGBA(40, 40, 40, 255)</min>
+			<max>RGBA(60, 60, 60, 255)</max>
+	        </li>
+	</options>
+    </colorTwo>
+     <colorThree Class="ColorGenerator_Options">
+	<options>
+		<li>
+			<weight>10</weight>
+			<min>(50, 50, 50)</min>
+			<max>(200, 200, 200)</max>
+		</li>
+		<li>
+			<weight>2</weight>
+			<min>(40, 40, 40)</min>
+	         	<max>(60, 60, 60)</max>
+		</li>
+	</options>
+      </colorThree>
+</colorGenerator>
+```
