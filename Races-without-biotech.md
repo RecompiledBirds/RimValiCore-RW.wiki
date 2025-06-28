@@ -477,6 +477,7 @@ Next, let's look at colorGenerators. First, let's look at the full thing. Then w
 	</colorGenerators>
 </li>
 ```
+Now, let's break this giant chunk down a bit more, and work up from a simple color generator to what we see on the vali.
 `colorGenerators` is a list of color-channels generated for the pawn. Let's make a simple color generator for the feathers, to start.
 ```xml
 <!-- This element is inside the colorGenerators list -->
