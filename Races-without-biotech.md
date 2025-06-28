@@ -1,12 +1,25 @@
 Creating a race that does not rely on biotech's xenotypes is relatively simple within Vine. For the purposes of this guide, we will be re-creating the Avali from our mod, RimVali: Far From Avalon.
 
-Please not this guide will _not_ go over creating vanilla XML defs, such as BodyPartDefs, BodyTypeDefs, etc. To learn more about those, please refer to the Data/Core/Defs folder in your Rimworld install.
+Please not this guide will _not_ go over creating vanilla XML defs, such as BodyPartDefs, BodyTypeDefs, Stats, etc. To learn more about those, please refer to the Data/Core/Defs folder in your Rimworld install.
 
-We will start with a template pawn, that has no data added to it yet:
+We will start with a template pawn, that has no data other than stats, a label, a description, and a defnName added to it yet:
 ```xml
 <Defs>
-    <ThingDef>
-
+    <ThingDef  ParentName="BasePawn">
+          	<defName>RVFFA_Avali</defName>
+		<label>Avali</label>
+		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
+		<statBases>
+			<MarketValue>1750</MarketValue>
+			<MoveSpeed>4.6</MoveSpeed>
+			<ComfyTemperatureMin>-30</ComfyTemperatureMin>
+			<ComfyTemperatureMax>10</ComfyTemperatureMax>
+			<LeatherAmount>75</LeatherAmount>
+			<RoyalFavorValue>3</RoyalFavorValue>
+			<Wildness>0.86</Wildness>
+		</statBases>
     </ThingDef>
 </Defs>
 ```
+
+We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the best results for compatibility with other mods.
