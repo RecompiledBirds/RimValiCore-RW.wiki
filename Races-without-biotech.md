@@ -314,6 +314,8 @@ This comp looks a lot scarier than it actually is! Lets start by breaking it dow
 </li>
 ```
 This list contains all `renderableDefs` on the pawn in question.
+
+Next, let's look at colorGenerators. First, let's look at the full thing. Then we'll break it down again.
 ```xml
 <li Class="RVCRestructured.RVRGraphicsComp">
 	<colorGenerators>
