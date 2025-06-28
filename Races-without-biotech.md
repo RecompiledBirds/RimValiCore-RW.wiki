@@ -38,6 +38,7 @@ This comp handles various tasks under the hood, and is needed for automatically 
 		<label>Avali</label>
 		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
                 <comps>
+                   <!-- Other comps here-->
                    <li Class="RVCRestructured.RVRCP">
                         <linkHumanRecipes>true</linkHumanRecipes>
                    </li>
@@ -58,6 +59,7 @@ We will be attaching a `ThingComp` to this race to influence it's reaction to ca
 		<label>Avali</label>
 		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
                 <comps>
+                   <!-- Other comps here-->
                    <li Class="RVCRestructured.RVRCannibalismComp">
 	                <thoughts>
 		             <li>
@@ -87,6 +89,7 @@ To continue, we will limit the avali to only use a specific set of bodytypes (in
 		<label>Avali</label>
 		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
                 <comps>
+                   <!-- Other comps here-->
                    <li Class="RVCRestructured.RVRBodyGetterComp">
 	              <allowedBodyTypes>
 		           <li>RVFFA_Avali</li>
@@ -111,6 +114,7 @@ If using a `renderTree` with `renderableDefs` without biotech genes, this node i
 		<label>Avali</label>
 		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
                 <comps>
+                        <!-- Other comps here-->
                    	<li Class="RVCRestructured.RVRGraphicsComp">
 				<renderableDefs>
 					<li>RVFFA_EyeL</li>
