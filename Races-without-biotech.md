@@ -2,7 +2,7 @@ Creating a race that does not rely on biotech's xenotypes is relatively simple w
 
 Please not this guide will _not_ go over creating vanilla XML defs, such as BodyPartDefs, BodyTypeDefs, Stats, etc. To learn more about those, please refer to the Data/Core/Defs folder in your Rimworld install.
 
-We will start with a template pawn, that has no data other than stats, a label, a description, and a defnName added to it yet:
+We will start with a template pawn, that has no data other than stats, a label, a description, and a defName added to it yet:
 ```xml
 <Defs>
     <ThingDef  ParentName="BasePawn">
@@ -22,4 +22,4 @@ We will start with a template pawn, that has no data other than stats, a label, 
 </Defs>
 ```
 
-We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the best results for compatibility with other mods.
+We recommend using `ParentName="BasePawn"` or `ParentName="Human"` to get the best results for compatibility with other mods. In RimValiFFA and Vine, we write defNames as `[Mod]_[Thing]', eg- `RVFFA_Avali`, `Vine_ThoughtDidntCare`, etc. There is no need to follow this yourself, but for the purposes of this guide that is what we will be doing.
