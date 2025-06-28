@@ -97,3 +97,402 @@ To continue, we will limit the avali to only use a specific set of bodytypes (in
 </Defs>
 ```
 `allowedBodyTypes` is a list of all bodyTypeDefs the pawn can generate. Note: the pawn can **only** have these bodytypes, so only use this when you need extreme restrictions.
+
+### Allowing a race to generate textures and colors for RenderableDefs. 
+
+If using a `renderTree` with `renderableDefs` without biotech genes, this node is a requirement. This component handles determining what color channels, and textures to select for a pawn. 
+
+
+
+```xml
+<Defs>
+    <ThingDef  ParentName="BasePawn">
+          	<defName>RVFFA_Avali</defName>
+		<label>Avali</label>
+		<description>Cute, fluffy raptors with highly advanced tech. The primary solvent in avali biology is ammonia, making them mostly incompatible with humans. Avali don't like being hot, as their blood boils at a much lower temp than a human's blood, but they can survive in the cold no problem.</description>
+                <comps>
+                   	<li Class="RVCRestructured.RVRGraphicsComp">
+				<renderableDefs>
+					<li>RVFFA_EyeL</li>
+					<li>RVFFA_EyeR</li>
+					<li>RVFFA_EarLL</li>
+					<li>RVFFA_EarLU</li>
+					<li>RVFFA_EarRL</li>
+					<li>RVFFA_EarRU</li>
+
+					<li>RVFFA_Head</li>
+
+					<li>RVFFA_Body</li>
+
+					<li>RVFFA_Tail</li>
+					<li>RVFFA_TailSkirt</li>
+
+					<li>RVFFA_Mouth</li>
+				</renderableDefs>
+				<colorGenerators>
+					<li>
+						<name>Eyes</name>
+						<colorGenerator>
+							<colorOne Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(0, 0, 0)</min>
+										<max>(255, 255, 255)</max>
+									</li>
+								</options>
+							</colorOne>
+							<colorTwo Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(50, 50, 50)</min>
+										<max>(200, 200, 200)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>RGBA(40, 40, 40, 255)</min>
+										<max>RGBA(60, 60, 60, 255)</max>
+									</li>
+								</options>
+							</colorTwo>
+							<colorThree Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(50, 50, 50)</min>
+										<max>(200, 200, 200)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>(40, 40, 40)</min>
+										<max>(60, 60, 60)</max>
+									</li>
+								</options>
+							</colorThree>
+						</colorGenerator>
+					</li>
+					<li>
+						<name>Feathers</name>
+						<colorGenerator>
+							<colorOne Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(200, 200, 200)</min>
+										<max>(255, 255, 255)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>(220, 220, 220)</min>
+										<max>(240, 240, 240)</max>
+									</li>
+									<li>
+										<weight>5</weight>
+										<min>RGBA(40, 40, 40, 255)</min>
+										<max>RGBA(60, 60, 60, 255)</max>
+									</li>
+								</options>
+							</colorOne>
+							<colorTwo Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(50, 50, 50)</min>
+										<max>(200, 200, 200)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>RGBA(40, 40, 40, 255)</min>
+										<max>RGBA(60, 60, 60, 255)</max>
+									</li>
+								</options>
+							</colorTwo>
+							<colorThree Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(50, 50, 50)</min>
+										<max>(200, 200, 200)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>(40, 40, 40)</min>
+										<max>(60, 60, 60)</max>
+									</li>
+								</options>
+							</colorThree>
+
+						</colorGenerator>
+						<colorGeneratorFemale>
+							<colorOne Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(185, 185, 185)</min>
+										<max>(215, 215, 215)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>(220, 220, 220)</min>
+										<max>(240, 240, 240)</max>
+									</li>
+									<li>
+										<weight>1</weight>
+										<min>RGBA(40, 40, 40, 255)</min>
+										<max>RGBA(60, 60, 60, 255)</max>
+									</li>
+								</options>
+							</colorOne>
+							<colorTwo Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(185, 185, 185)</min>
+										<max>(215, 215, 215)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>(220, 220, 220)</min>
+										<max>(240, 240, 240)</max>
+									</li>
+									<li>
+										<weight>1</weight>
+										<min>RGBA(40, 40, 40, 255)</min>
+										<max>RGBA(60, 60, 60, 255)</max>
+									</li>
+								</options>
+							</colorTwo>
+							<colorThree Class="ColorGenerator_Options">
+								<options>
+									<li>
+										<weight>10</weight>
+										<min>(185, 185, 185)</min>
+										<max>(215, 215, 215)</max>
+									</li>
+									<li>
+										<weight>2</weight>
+										<min>(220, 220, 220)</min>
+										<max>(240, 240, 240)</max>
+									</li>
+									<li>
+										<weight>1</weight>
+										<min>RGBA(40, 40, 40, 255)</min>
+										<max>RGBA(60, 60, 60, 255)</max>
+									</li>
+								</options>
+							</colorThree>
+
+						</colorGeneratorFemale>
+					</li>
+				</colorGenerators>
+			</li>
+               </comps>
+    </ThingDef>
+</Defs>
+```
+This comp looks a lot scarier than it actually is! Lets start by breaking it down.
+```xml
+<li Class="RVCRestructured.RVRGraphicsComp">
+      <renderableDefs>
+	<li>RVFFA_EyeL</li>
+	<li>RVFFA_EyeR</li>
+	<li>RVFFA_EarLL</li>
+	<li>RVFFA_EarLU</li>
+	<li>RVFFA_EarRL</li>
+	<li>RVFFA_EarRU</li>
+
+	<li>RVFFA_Head</li>
+
+	<li>RVFFA_Body</li>
+
+	<li>RVFFA_Tail</li>
+	<li>RVFFA_TailSkirt</li>
+
+	<li>RVFFA_Mouth</li>
+      </renderableDefs>
+</li>
+```
+This list contains all `renderableDefs` on the pawn in question.
+```xml
+<li Class="RVCRestructured.RVRGraphicsComp">
+	<colorGenerators>
+		<li>
+			<name>Eyes</name>
+			<colorGenerator>
+				<colorOne Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(0, 0, 0)</min>
+							<max>(255, 255, 255)</max>
+						</li>
+					</options>
+				</colorOne>
+				<colorTwo Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(50, 50, 50)</min>
+							<max>(200, 200, 200)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>RGBA(40, 40, 40, 255)</min>
+							<max>RGBA(60, 60, 60, 255)</max>
+						</li>
+					</options>
+				</colorTwo>
+				<colorThree Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(50, 50, 50)</min>
+							<max>(200, 200, 200)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>(40, 40, 40)</min>
+							<max>(60, 60, 60)</max>
+						</li>
+					</options>
+				</colorThree>
+			</colorGenerator>
+		</li>
+		<li>
+			<name>Feathers</name>
+			<colorGenerator>
+				<colorOne Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(200, 200, 200)</min>
+							<max>(255, 255, 255)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>(220, 220, 220)</min>
+							<max>(240, 240, 240)</max>
+						</li>
+						<li>
+							<weight>5</weight>
+							<min>RGBA(40, 40, 40, 255)</min>
+							<max>RGBA(60, 60, 60, 255)</max>
+						</li>
+					</options>
+				</colorOne>
+				<colorTwo Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(50, 50, 50)</min>
+							<max>(200, 200, 200)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>RGBA(40, 40, 40, 255)</min>
+							<max>RGBA(60, 60, 60, 255)</max>
+						</li>
+					</options>
+				</colorTwo>
+				<colorThree Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(50, 50, 50)</min>
+							<max>(200, 200, 200)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>(40, 40, 40)</min>
+							<max>(60, 60, 60)</max>
+						</li>
+					</options>
+				</colorThree>
+
+			</colorGenerator>
+			<colorGeneratorFemale>
+				<colorOne Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(185, 185, 185)</min>
+							<max>(215, 215, 215)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>(220, 220, 220)</min>
+							<max>(240, 240, 240)</max>
+						</li>
+						<li>
+							<weight>1</weight>
+							<min>RGBA(40, 40, 40, 255)</min>
+							<max>RGBA(60, 60, 60, 255)</max>
+						</li>
+					</options>
+				</colorOne>
+				<colorTwo Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(185, 185, 185)</min>
+							<max>(215, 215, 215)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>(220, 220, 220)</min>
+							<max>(240, 240, 240)</max>
+						</li>
+						<li>
+							<weight>1</weight>
+							<min>RGBA(40, 40, 40, 255)</min>
+							<max>RGBA(60, 60, 60, 255)</max>
+						</li>
+					</options>
+				</colorTwo>
+				<colorThree Class="ColorGenerator_Options">
+					<options>
+						<li>
+							<weight>10</weight>
+							<min>(185, 185, 185)</min>
+							<max>(215, 215, 215)</max>
+						</li>
+						<li>
+							<weight>2</weight>
+							<min>(220, 220, 220)</min>
+							<max>(240, 240, 240)</max>
+						</li>
+						<li>
+							<weight>1</weight>
+							<min>RGBA(40, 40, 40, 255)</min>
+							<max>RGBA(60, 60, 60, 255)</max>
+						</li>
+					</options>
+				</colorThree>
+
+			</colorGeneratorFemale>
+		</li>
+	</colorGenerators>
+</li>
+```
+`colorGenerators` is a list of color-channels generated for the pawn. Let's make a simple color generator for the feathers, to start.
+```xml
+<!-- This element is inside the colorGenerators list -->
+<li>
+    <!-- the name to use for the channel -->
+    <name>feathers</name>
+    <colorGenerator>
+        <!-- Return pure white for red, green, and blue channels -->
+        <colorOne Class="ColorGenerator_Single">
+                <color>(255,255,255)</color
+        </colorOne>
+        <colorTwo Class="ColorGenerator_Single">
+                <color>(255,255,255)</color
+        </colorTwo>
+        <colorThree Class="ColorGenerator_Single">
+                <color>(255,255,255)</color
+        </colorThree>
+    </colorGenerator>
+</li>
+```
+Note: `ColorGenerator_Single` is a vanilla rimworld class. Other options include `ColorGenerator_StandardApparel`, `ColorGenerator_White`, and `ColorGenerator_Options` (which we will use later).
