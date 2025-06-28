@@ -487,13 +487,13 @@ Now, let's break this giant chunk down a bit more, and work up from a simple col
     <colorGenerator>
         <!-- Return pure white for red, green, and blue channels -->
         <colorOne Class="ColorGenerator_Single">
-                <color>(255,255,255)</color
+                <color>(255,255,255)</color>
         </colorOne>
         <colorTwo Class="ColorGenerator_Single">
-                <color>(255,255,255)</color
+                <color>(255,255,255)</color>
         </colorTwo>
         <colorThree Class="ColorGenerator_Single">
-                <color>(255,255,255)</color
+                <color>(255,255,255)</color>
         </colorThree>
     </colorGenerator>
 </li>
