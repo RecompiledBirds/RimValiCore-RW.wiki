@@ -56,7 +56,9 @@ We will be using the Pillow Piles from _RimVali: Far From Avalon` as an example.
 All that needs to be done is adding this component to the `comps` list. The rest is automatically handled.
 ```xml
 <li Class="RVCRestructured.RVCBeds.ResizedBedCompProperties">
+     <!-- Do pawns get a random rotation? -->
      <isPile>true</isPile>
+     <!-- if isPile is true, whats the range a pawn can be rotated in?-->
      <rotationRange>-360~360</rotationRange>
 </li>
 ```
