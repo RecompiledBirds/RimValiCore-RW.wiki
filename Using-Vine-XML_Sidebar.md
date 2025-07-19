@@ -1,4 +1,4 @@
-## Creating a new Race
+## Creating a new Species
 
 - [Making a species without biotech](https://github.com/RecompiledBirds/RimValiCore-RW/wiki/Species-without-biotech)
 
