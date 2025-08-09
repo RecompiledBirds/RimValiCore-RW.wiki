@@ -1,7 +1,7 @@
 ## Creating a new Species
 
 - [Making a species without biotech](https://github.com/RecompiledBirds/RimValiCore-RW/wiki/Species-without-biotech)
-- [Guide to renderabledefs](https://github.com/RecompiledBirds/RimValiCore-RW/wiki/Guide-to-RenderableDefs)
+- [Guide to RenderableDefs](https://github.com/RecompiledBirds/RimValiCore-RW/wiki/Guide-to-RenderableDefs)
 
 ## ThingComponents
 - [Self-Healing materials](https://github.com/RecompiledBirds/RimValiCore-RW/wiki/Healing-Materials)
